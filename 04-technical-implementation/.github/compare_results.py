@@ -29,7 +29,7 @@ files = [f for f in git("ls-files", "--", *FOLDERS).split("\n") if f.endswith(".
 assert files, "no saved results found"
 bad = []
 for f in files:
-    old, new = rows(git("show", f"HEAD:{f}")), rows((ROOT / f).read_text(encoding="utf-8"))
+    old, new = rows(git("show", f"HEAD:{ROOT.name}/{f}")), rows((ROOT / f).read_text(encoding="utf-8"))
     if len(old) != len(new) or any(len(a) != len(b) or not all(map(same, a, b)) for a, b in zip(old, new)):
         bad.append(f)
 for f in bad:
