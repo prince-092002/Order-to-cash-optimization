@@ -1,48 +1,96 @@
-# Case study: the approval rule I advised against
+# Order-to-Cash Process Optimization — Business Analyst Case Study
 
-*A distributor wanted to be paid sooner. I tested its best idea, and the evidence said not yet.*
+[Project overview](../README.md) · [Deliverables](README.md)
 
-The company is fictional and its orders are made up. The Los Angeles records are real. Nobody has used or signed off this work.
+**Author:** Abel Prince Puthenpurackal  
+**Domain:** Wholesale distribution | Finance and operations  
+**Project type:** Independent portfolio case study
 
-## The situation
+## Executive summary
 
-A wholesale distributor in Chicago waits about 46 days between taking an order and receiving the money. Every order also waits for a person to approve it. Someone suggested letting small, routine orders skip that step.
+A fictional Chicago wholesale distributor requires manual approval for every order. I evaluated whether rule-based approval could accelerate cash collection and reduce administrative work without compromising controls. The modeled solution failed both original pilot criteria. A working desktop prototype demonstrates the proposed workflow, but the financial and operational evidence does not support a business rollout at this stage.
 
-It sounded like an easy win. My job was to find out whether it was one.
+## Business context and scope
 
-## How I approached it
+Finance needs visibility into cash collection and operational risk. Sales and credit teams need a consistent approval process, while accounts receivable needs reliable order-to-invoice and payment records.
 
-**I decided what success meant first.** The rule had to bring cash in at least two days sooner, with no more than 1 in 100 approved orders turning out to have a problem. I set those marks before the final test, though I had already seen how today's process performs and how a first, flawed model came out.
+The scope covers order approval, fulfillment, invoicing, payment, exception handling and reporting. Live ERP integration, production deployment and actual stakeholder sign-off are outside the scope.
 
-**I mapped the work before measuring it.** Today's process, the proposed one, who decides what, and 26 acceptance criteria for the new rule.
+| Objective | Acceptance threshold |
+|---|---|
+| Shorter order-to-cash cycle | At least 2 days saved |
+| Controlled approval risk | At most 1% later exceptions among auto-approved orders |
+| Operational efficiency | Measure review capacity released |
+| Financial viability | Compare implementation and recurring benefits |
 
-**I made the test hard to pass by accident.** My first model showed a cut of about 1.8 days, but only because I had built the improvement into it. I threw it out and rebuilt it so that the rule could lose.
+## Business analysis and solution design
 
-## What I found
+I defined stakeholder responsibilities, documented 11 user stories and 26 acceptance criteria, mapped the existing and proposed workflows, and developed a decision table for approval routing.
 
-| | Needed | Result |
-|---|---|---|
-| Days saved | 2.0 or more | 0.84 |
-| Approved orders with a later problem | 1% or less | 2.4% |
+![Current approval process](../process/as-is-approval.png)
 
-Approval is only one day of the 46, so removing it entirely would not have been enough.
+![Proposed approval process](../process/to-be-approval.png)
 
-![Average days at each stage of the process, with approval taking one day](../business-documents/images/where-the-days-go.png)
+Routine orders qualify for automatic approval only if their value is $2,500 or less, no exception is flagged, credit information exists and the order is not a duplicate. Other orders require manual review. The enhanced duplicate control prevents release until a suspected duplicate is resolved. Invalid records remain on hold.
 
-## Three judgement calls
+Supporting artifacts: [Requirements](../docs/requirements.md), [stakeholder responsibilities](../business-documents/2-stakeholders.md), [decision rules](../process/approval-rules.md), [duplicate hold](../duplicate-control/README.md).
 
-**I let real data overrule my model.** The model said to fix late payment next. I checked it against 6,981 real invoices from the City of Los Angeles, and nine in ten were paid on time. I changed the advice to looking at the company's own records first.
+## Data analysis and findings
 
-**I didn't let the money argue its way back in.** At its most optimistic, the rule pays for itself in five months. That relies on every guess going its way. The middle estimate is 20 years, so the recommendation stayed the same.
+I used SQL and Python to analyze the synthetic operational data and compare approval scenarios across 30 simulated years. The original medium scenario produced the following results.
 
-**I built the rule anyway, to see how it would fail.** I built it as a working flow in Power Automate and tested it on 40 orders. It approved an order of 2,500.40 dollars because Excel displayed it as 2,500, the kind of mistake a process map never shows. I fixed that and four other gaps that testing and review turned up.
+| Measure | Target | Result |
+|---|---:|---:|
+| Days saved to cash | ≥2.0 | 0.84 |
+| Later exceptions among auto-approved orders | ≤1% | 2.41% |
+| Annual approval capacity released | Exploratory | ~1,137 hours |
 
-## The result
+![Stage duration](../business-documents/images/where-the-days-go.png)
 
-A recommendation not to run the pilot, what to do instead, and a flow that is ready to revisit if better data changes the answer. It saved nobody any money, because it was never put into use. What it shows is how a cheap test can prevent an expensive one.
+Approval represents approximately one day of the modeled 46-day cycle. The exception rate measures total later exceptions, not incremental risk caused by automation.
 
-## What I would do differently
+I also analyzed 6,981 public invoices from 190 suppliers in City of Los Angeles purchasing records. Small invoices accounted for 64.2% of invoices but 7.0% of value. The mean order-to-invoice interval for one-off orders was 31.8 days, compared with 6.1 in the model. About 90.3% of public invoices were paid by the recorded due date. The data cannot isolate supplier approval time or directly validate the proposed rule.
 
-I would look for real records at the start. They changed my advice more than anything else, and I found them last. I would also time real reviews, because too much of the business case rests on how long one takes.
+![Public invoice value comparison](../real-data-check/images/small-orders.png)
 
-Back to the [project](../README.md).
+## Solution deliverables
+
+The Power BI report presents current-state KPIs, scenario comparisons and public-data findings.
+
+![Power BI scenario analysis](../powerbi/screenshots/page2.png)
+
+The Power Automate Desktop prototype reads Excel order records, applies approval logic, routes exceptions, enforces duplicate holds and logs decisions.
+
+![Automation results](../automation/evidence/screenshots/3-results.png)
+
+[Power BI report](../powerbi/order_to_cash.pbix) · [Automation evidence](../automation/test_results.md)
+
+## Financial feasibility and validation
+
+The secondary business case evaluates cost and operational capacity under separate assumptions.
+
+| Financial scenario | Annual net benefit | Payback |
+|---|---:|---:|
+| Conservative | -$10,504 | Not recoverable |
+| Base | $1,085 | 245 months |
+| Optimistic | $27,912 | 4.8 months |
+
+The released capacity is not actual payroll savings. One-time working capital release is separate from recurring benefits.
+
+| Validation | Documented outcome |
+|---|---|
+| Python tests | 156 passed |
+| Initial desktop run | 40/40 orders matched expected results |
+| Independent named automation checks | 16/16 passed |
+| Simulated acceptance cases | 16/17 passed; one partial |
+| Seeded software faults | 21/21 detected after test improvements |
+
+[Financial model](../financial-analysis/README.md) · [Testing and traceability](../testing/README.md)
+
+## Management recommendation
+
+Retain manual approval for now. Collect actual order, invoice and payment records; measure review times, order-to-invoice delays and late payment by customer; and validate the risk thresholds with the proposed Finance Controller. Revisit the automation only when evidence supports the original risk and speed criteria and a viable financial case.
+
+## Limitations
+
+The company is fictional, operational data is synthetic, and public records represent one government customer. The success thresholds were set after baseline results were reviewed. Public invoice receipt dates and inferred payment dates are imperfect proxies. The desktop prototype is not a production system; one-working-day escalation is not built, Power BI Desktop validation remains outstanding, and no actual stakeholder has signed off. Detailed assumptions, prior experiments and defects remain in the [technical guide](../docs/technical_guide.md) and [testing evidence](../testing/README.md).
