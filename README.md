@@ -4,6 +4,8 @@
 
 Independent portfolio project · Wholesale distribution · Finance and operations
 
+**Core competencies:** Business requirements · Stakeholder analysis · BPMN · Process improvement · SQL · Power BI · Excel · Power Automate Desktop · Acceptance testing
+
 ## Project overview
 
 I evaluated whether automated approval of routine customer orders could reduce the time between order receipt and cash collection for a fictional mid-size wholesale distributor. The project combines business requirements, process redesign, operational analysis and a working automation prototype.
@@ -27,9 +29,9 @@ I performed the business analysis, designed the proposed solution and evaluated 
 
 - Defined requirements, stakeholder responsibilities, user stories and acceptance criteria.
 - Mapped current and proposed workflows using BPMN (Business Process Model and Notation).
-- Used SQL and Python to analyze process KPIs and compare scenarios across 30 simulated years.
+- Analyzed transactional data with SQL to identify process delays, measure KPIs and evaluate improvement opportunities.
 - Compared model findings with 6,981 public invoices from 190 suppliers in City of Los Angeles purchasing records.
-- Developed a Power BI report and executed an Excel-based Power Automate Desktop approval prototype.
+- Developed a Power BI report to communicate operational performance and built an Excel-based Power Automate Desktop approval prototype.
 - Evaluated financial feasibility, tested business rules and documented the management recommendation.
 
 ## Process design
@@ -82,17 +84,15 @@ The prototype validates Excel records, applies approval rules, routes exceptions
 
 [Automation overview](automation/README.md) · [Test evidence](automation/test_results.md)
 
-## Financial feasibility and validation
+## Financial feasibility and business acceptance testing
 
 The separate financial base case estimates about 22,000 dollars to build, 1,100 dollars a year in net benefit and 20 years to pay back. The optimistic case pays back in five months; the conservative case never recovers its cost. These are illustrative scenarios, not realized savings.
 
 | Validation | Documented result |
 |---|---|
-| Python test suite | 156 passed |
 | Initial desktop automation run | 40/40 orders matched expected results |
 | Independent named automation checks | 16/16 passed |
 | Simulated acceptance scenarios | 16/17 passed; one partial |
-| Seeded software faults | 21/21 detected after test improvements |
 
 ## Business recommendation
 
@@ -110,6 +110,16 @@ Retain the current approval process. Measure real order-to-invoice delays, revie
 | Validation and traceability | [Testing](testing/README.md) · [Traceability](testing/traceability.csv) |
 | Technical implementation | [Technical guide](docs/technical_guide.md) |
 
-**Skills and tools:** Requirements analysis, BPMN, KPI reporting, SQL, Python, Power BI, Excel, Power Automate Desktop, risk assessment and acceptance testing.
+## Skills and tools
+
+| Business capability | Tools and deliverables |
+|---|---|
+| Requirements and stakeholder analysis | Requirements document, RACI, user stories |
+| Process improvement and controls | BPMN, AS-IS/TO-BE maps, decision tables |
+| Operational reporting | SQL, Power BI |
+| Workflow automation | Excel, Power Automate Desktop |
+| Validation and risk assessment | Acceptance scenarios, traceability, execution evidence |
+
+**Supporting analytical methods:** Python was used for synthetic data generation, scenario modeling, financial calculations and automated validation. The [technical guide](docs/technical_guide.md) and [testing report](testing/README.md) contain the implementation details and reported software test results.
 
 **Limitations:** Fictional company and synthetic operational data; public invoice records provide a limited external comparison. Success criteria were set after reviewing baseline results. No production deployment or real stakeholder sign-off. Full Power BI Desktop validation and one-working-day escalation implementation remain outstanding. See [limitations and risks](business-documents/6-testing-risks-and-open-questions.md).
