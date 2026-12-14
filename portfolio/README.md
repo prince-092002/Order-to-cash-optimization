@@ -19,6 +19,6 @@ This page provides a direct review path for hiring managers. The original files 
 
 ## Technical evidence
 
-For reviewers who want to reproduce the analysis, start with the [technical guide](../docs/technical_guide.md). Source code, configuration, data, scripts and detailed test evidence are retained in their original directories.
+For reviewers who want to reproduce the analysis, start with the [technical guide](../docs/technical_guide.md). Python supports synthetic data generation, scenario modeling, financial calculations and independent validation; the primary business deliverables are listed above. Source code, configuration, data, scripts and detailed test evidence are retained in their original directories.
 
 All business outcomes are simulated or illustrative unless explicitly described as public-data observations. No production deployment or actual stakeholder sign-off is claimed.
