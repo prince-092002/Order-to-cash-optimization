@@ -37,7 +37,7 @@ Supporting artifacts: [Requirements](../docs/requirements.md), [stakeholder resp
 
 ## Data analysis and findings
 
-I used SQL and Python to analyze the synthetic operational data and compare approval scenarios across 30 simulated years. The original medium scenario produced the following results.
+I analyzed transactional data with SQL to measure process performance and identify bottlenecks. A supporting simulation compared the current and proposed approval processes across 30 modeled years. The original medium scenario produced the following results.
 
 | Measure | Target | Result |
 |---|---:|---:|
@@ -79,13 +79,13 @@ The released capacity is not actual payroll savings. One-time working capital re
 
 | Validation | Documented outcome |
 |---|---|
-| Python tests | 156 passed |
 | Initial desktop run | 40/40 orders matched expected results |
 | Independent named automation checks | 16/16 passed |
 | Simulated acceptance cases | 16/17 passed; one partial |
-| Seeded software faults | 21/21 detected after test improvements |
 
 [Financial model](../financial-analysis/README.md) · [Testing and traceability](../testing/README.md)
+
+Supporting Python scripts generate synthetic data, model scenarios, calculate financial outcomes and independently validate the analysis and automation. Detailed software test results remain in the testing report.
 
 ## Management recommendation
 
